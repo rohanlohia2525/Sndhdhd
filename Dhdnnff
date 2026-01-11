@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunheri Public School | Excellence in Education</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #b8860b; 
+            --primary-hover: #966d09;
+            --secondary: #003366; 
+            --dark: #1a1a1a;
+            --light: #fdfaf0; 
+            --white: #ffffff;
+            --border: #e0e0e0;
+            --transition: all 0.3s ease;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            font-family: 'Open Sans', sans-serif; 
+            margin: 0; 
+            color: #333; 
+            background-color: var(--white); 
+            line-height: 1.8; 
+        }
+
+        h1, h2, h3, .logo { font-family: 'Montserrat', sans-serif; }
+
+        /* Navigation */
+        nav { 
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 8%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            position: sticky; 
+            top: 0; 
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+        .logo { font-weight: 700; font-size: 1.4rem; color: var(--secondary); text-transform: uppercase; }
+        .logo span { color: var(--primary); }
+        
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--dark); 
+            margin-left: 25px; 
+            font-weight: 600; 
+            font-size: 0.85rem;
+            transition: var(--transition);
+            text-transform: uppercase;
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        header { 
+            height: 70vh;
+            background: linear-gradient(rgba(0,34,102,0.7), rgba(0,34,102,0.3)), 
+                        url('https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover; 
+            background-position: center;
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center;
+            color: white; 
+            text-align: center; 
+            padding: 0 20px;
+        }
+        header h1 { font-size: 3rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        header p { font-size: 1.2rem; font-style: italic; opacity: 0.9; }
+
+        section { padding: 80px 10%; }
+        h2 { text-align: center; font-size: 2.2rem; margin-bottom: 40px; color: var(--secondary); position: relative; }
+        h2::after { content: ''; display: block; width: 50px; height: 3px; background: var(--primary); margin: 10px auto; }
+
+        /* FAQ Accordion */
+        .faq-container { max-width: 800px; margin: auto; }
+        .faq-item { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 15px; transition: var(--transition); }
+        .faq-question { 
+            background: var(--white); 
+            padding: 20px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+        }
+        .faq-answer { 
+            max-height: 0; 
+            padding: 0 20px; 
+            overflow: hidden; 
+            transition: all 0.3s ease-in-out; 
+            background: var(--light);
+            color: #555;
+        }
+        .faq-item.active { border-color: var(--primary); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .faq-item.active .faq-answer { max-height: 150px; padding: 15px 20px; border-top: 1px solid var(--border); }
+
+        /* Fees Table */
+        .table-container { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background-color: var(--secondary); color: white; border-radius: 4px 4px 0 0; }
+        tr:hover { background-color: #f9f9f9; }
+
+        /* Contact & Map */
+        .map-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .map-frame { 
+            width: 100%; 
+            height: 350px; 
+            border-radius: 12px; 
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .contact-info h3 { color: var(--secondary); margin-top: 0; }
+        .contact-info p { margin: 15px 0; font-size: 1rem; }
+
+        button { 
+            background: var(--primary); 
+            color: white; 
+            padding: 15px 30px; 
+            border: none; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: var(--transition); 
+            box-shadow: 0 4px 15px rgba(184, 134, 11, 0.3);
+        }
+        button:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+        footer { background: var(--secondary); color: white; text-align: center; padding: 40px; margin-top: 40px; }
+
+        @media (max-width: 768px) {
+            nav { flex-direction: column; padding: 1rem; }
+            .nav-links { margin-top: 15px; }
+            .nav-links a { margin: 0 10px; font-size: 0.75rem; }
+            header h1 { font-size: 2rem; }
+            section { padding: 50px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SUNHERI <span>PUBLIC SCHOOL</span></div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#fees">Fees</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Educating for Tomorrow</h1>
+        <p>A Legacy of Excellence, A Future of Innovation</p>
+    </header>
+
+    <section id="about">
+        <h2>Welcome to Our School</h2>
+        <p style="text-align: center; max-width: 850px; margin: auto; font-size: 1.1rem;">
+            Established in 2005, <strong>Sunheri Public School</strong> has been a beacon of academic excellence. We focus on a holistic approach, ensuring that our students excel not just in academics, but in sports, arts, and leadership.
+        </p>
+    </section>
+
+    <section id="fees" style="background: var(--light);">
+        <h2>Annual Fee Structure (2025-26)</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr><th>Grade Level</th><th>Tuition Fee</th><th>Activity Fee</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Primary (Grade 1-5)</td><td>$4,500</td><td>$150</td></tr>
+                    <tr><td>Middle (Grade 6-8)</td><td>$6,800</td><td>$250</td></tr>
+                    <tr><td>High (Grade 9-12)</td><td>$9,500</td><td>$400</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">What is the student-to-teacher ratio? <span>+</span></div>
+                <div class="faq-answer">We maintain a strict 15:1 ratio to ensure personalized attention for every student.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Does the school provide transportation? <span>+</span></div>
+                <div class="faq-answer">Yes, we have a fleet of GPS-enabled buses covering a 20km radius from the campus.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What curriculum do you follow? <span>+</span></div>
+                <div class="faq-answer">We follow a globally recognized integrated curriculum that emphasizes STEAM education.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Visit Our Campus</h2>
+        <div class="map-grid">
+            <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.2151332441!2d-73.987844!3d40.757945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQ1JzI4LjYiTiA3M8KwNTknMTYuMiJX!5e0!3m2!1sen!2sus!4v1634567890123!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+            
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <p><strong>ð Address:</strong> 123 Sunheri Lane, Educational Hub, City Center</p>
+                <p><strong>ð§ Email:</strong> admissions@sunheri.edu</p>
+                <p><strong>ð Phone:</strong> +1 (555) 012-3456</p>
+                <p><strong>ð Office Hours:</strong> Mon - Sat: 8:00 AM - 4:00 PM</p>
+                <br>
+                <button onclick="alert('Redirecting to Admission Portal...')">Apply for Admission 2026</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Sunheri Public School. All rights reserved.<br>
+        <small>Designed for Academic Excellence</small></p>
+    </footer>
+
+    <script>
+        // Improved Accordion Logic: Closes other items when one is opened
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isOpen = item.classList.contains('active');
+                
+                // Close all items
+                faqItems.forEach(i => {
+                    i.classList.remove('active');
+                    i.querySelector('span').textContent = '+';
+                });
+
+                // If it wasn't open, open it
+                if (!isOpen) {
+                    item.classList.add('active');
+                    item.querySelector('span').textContent = 'â';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
